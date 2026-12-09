@@ -1,0 +1,165 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #263238;
+    background: #f2f6f9;
+}
+
+.hero {
+    padding: 38px 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #245c75, #368a91);
+}
+
+.hero h1 {
+    margin: 0 0 10px;
+}
+
+.hero p {
+    margin: 0;
+    color: #e0f3f5;
+}
+
+.container {
+    width: min(1000px, 92%);
+    margin: 30px auto;
+}
+
+.add-member,
+.member-card {
+    padding: 22px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(28, 55, 65, 0.08);
+}
+
+.add-member {
+    margin-bottom: 30px;
+}
+
+.add-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+input,
+select,
+button {
+    padding: 12px;
+    border: 1px solid #d3dfe4;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.add-form input {
+    flex: 1;
+    min-width: 180px;
+}
+
+button {
+    border: none;
+    color: white;
+    background: #267889;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1c5e6b;
+}
+
+.member-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.member-card {
+    text-align: center;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    color: white;
+    background: #368a91;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.member-card h3 {
+    margin: 8px 0;
+}
+
+.role {
+    margin: 0 0 16px;
+    color: #718087;
+}
+
+.status {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.status-available {
+    color: #176b3a;
+    background: #d9f5e4;
+}
+
+.status-busy {
+    color: #9a5a08;
+    background: #fff0cf;
+}
+
+.status-away {
+    color: #5e5e75;
+    background: #e8e8f1;
+}
+
+.member-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.member-card label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.member-card small {
+    display: block;
+    margin-top: 16px;
+    color: #87949a;
+    font-size: 0.75rem;
+}
+
+.message {
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    color: #176b3a;
+    background: #d9f5e4;
+    text-align: center;
+}
+
+footer {
+    padding: 20px;
+    color: #718087;
+    text-align: center;
+}

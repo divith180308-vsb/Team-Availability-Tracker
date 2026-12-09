@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Availability Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="hero">
+        <h1>👥 Team Availability Tracker</h1>
+        <p>Check who's available and update your team's status.</p>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="add-member">
+            <h2>Add Team Member</h2>
+
+            <form action="{{ url_for('add_member') }}" method="POST" class="add-form">
+                <input type="text" name="name" placeholder="Member name" required>
+                <input type="text" name="role" placeholder="Role" required>
+                <button type="submit">Add Member</button>
+            </form>
+        </section>
+
+        <section class="team-section">
+            <h2>Team Members</h2>
+
+            {% if members %}
+                <div class="member-grid">
+                    {% for member in members %}
+                        <article class="member-card">
+                            <div class="avatar">{{ member.name[0]|upper }}</div>
+
+                            <h3>{{ member.name }}</h3>
+                            <p class="role">{{ member.role }}</p>
+
+                            <span class="status status-{{ member.status|lower }}">
+                                {{ member.status }}
+                            </span>
+
+                            <form
+                                action="{{ url_for('update_status', member_id=member.id) }}"
+                                method="POST"
+                            >
+                                <label for="status-{{ member.id }}">Update status</label>
+
+                                <select
+                                    id="status-{{ member.id }}"
+                                    name="status"
+                                    required
+                                >
+                                    {% for status in statuses %}
+                                        <option
+                                            value="{{ status }}"
+                                            {% if status == member.status %}selected{% endif %}
+                                        >
+                                            {{ status }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+
+                                <button type="submit">Save Status</button>
+                            </form>
+
+                            <small>Last updated: {{ member.updated_at }}</small>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No team members added yet.</p>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer>
+        <p>Team Availability Tracker · Flask & SQLite</p>
+    </footer>
+</body>
+</html>
